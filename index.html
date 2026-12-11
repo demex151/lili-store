@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lili Store — Tu estilo. Tu esencia.</title>
+<meta name="description" content="Perfumes Victoria’s Secret, carteras, gorras, ropa y zapatos Nike, Reebok y Tommy Hilfiger 100% originales. Pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/h01_hero.jpg">
+<style>
+/* VOICE: boutique de noche, segura y juguetona — "wear your mood".
+   IDEA: el escaparate de una tienda de lujo cuya luz cambia de color; un camaleón real la sigue.
+   PICTURE: tomas reales generadas (vitrina con arco de neón y camaleón) a sangre; fotos reales de cada producto.
+   COLOUR and TYPE: negro de vitrina + el color del mood (lila, camel, azul, fucsia) como acento; Anton + DM Sans.
+   LAYOUT: hero en video, 4 moods en video, catálogo con ficha de producto, nosotros, contacto, bolsa lateral. */
+:root{--bg:#0d0b10;--ink:#f3eee8;--mute:#a69fad;--card:#17141c;--line:#2b2632;--m:#b98cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:0}
+video{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background-color .4s}
+.top.solid{background:#0d0b10eb;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.secbar{border-top:1px solid #ffffff1a;background:#0d0b10b8;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top.solid .secbar{background:transparent}
+.sb{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,12px);justify-content:safe center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.sb::-webkit-scrollbar{display:none}
+.sb a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:#e9e3dc;white-space:nowrap;transition:background-color .25s,color .25s}
+.sb a:hover{background:#ffffff1a}
+.sb a[aria-current=true]{background:var(--ink);color:#111}
+section,footer{scroll-margin-top:var(--hh,120px)}
+.top .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{font-size:28px;text-decoration:none;line-height:1}
+.logo small{font:500 12px "DM Sans",sans-serif;opacity:.8;margin-left:4px}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.nav a:hover{background:#ffffff1a}
+.bagbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #ffffff80;border-radius:999px;background:#0000004d;cursor:pointer;font-weight:700}
+.bagbtn{position:relative}
+.bagic{width:20px;height:20px;transform-origin:50% 100%;overflow:visible}
+.bagbtn b{background:#fff;color:#111;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px;overflow:hidden}
+.bagbtn b span{display:block}
+.bagbtn.hit::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid var(--m);animation:ring .7s cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none}
+@keyframes ring{from{opacity:1;transform:scale(.96)}to{opacity:0;transform:scale(1.35)}}
+@media(max-width:640px){.bagbtn .bl{display:none}}
+.bagbtn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.12)}}
+@media(max-width:640px){.logo{font-size:24px}.top .in{padding-block:8px}.sb{justify-content:flex-start;padding-inline:10px}.sb a{font-size:14px;padding:0 12px}}
+</style>
+<header class="top" id="top">
+  <div class="in">
+    <a class="logo disp" href="#inicio">LILI<small>store</small></a>
+    <nav class="nav" aria-label="Bolsa">
+      <button class="bagbtn" id="openBag" aria-label="Abrir bolsa"><svg class="bagic" id="bagic" viewBox="0 0 24 24" aria-hidden="true"><path class="bh" d="M8.6 8.4V6.8a3.4 3.4 0 0 1 6.8 0v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.8 8.2h14.4l-1.1 11.9a1.4 1.4 0 0 1-1.4 1.3H7.3a1.4 1.4 0 0 1-1.4-1.3z" fill="currentColor"/></svg><span class="bl">Bolsa</span><b class="cnt"><span id="bagCount">0</span></b></button>
+    </nav>
+  </div>
+  <nav class="secbar" id="secbar" aria-label="Secciones de la tienda"><div class="sb" id="sb">
+    <a href="#inicio" data-k="inicio">Inicio</a><a href="#moods" data-k="moods">Moods</a><a href="#coleccion" data-k="all">Todo</a><a href="#coleccion" data-k="perfume">Perfumes</a><a href="#coleccion" data-k="cuerpo">Cremas y splash</a><a href="#coleccion" data-k="set">Sets de regalo</a><a href="#coleccion" data-k="bolso">Carteras</a><a href="#coleccion" data-k="gorra">Gorras</a><a href="#coleccion" data-k="ropa">Ropa</a><a href="#coleccion" data-k="zapato">Zapatos</a><a href="#nosotros" data-k="nosotros">Nosotros</a><a href="#contacto" data-k="contacto">Contacto</a>
+  </div></nav>
+</header>
+
+<style>
+.hero{position:relative;height:min(100svh,920px);min-height:560px;overflow:hidden;background:#000 url(media/h01_hero.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000c7 0,#00000066 38%,transparent 62%),linear-gradient(0deg,#0d0b10 0,transparent 22%)}
+.hero .txt{position:absolute;z-index:1;left:max(5vw,16px);bottom:clamp(40px,9vh,110px);max-width:560px}
+.tag{font-size:clamp(17px,1.8vw,21px);font-weight:500;opacity:.92;margin:0 0 6px}
+.hero h1{font-size:clamp(68px,10vw,150px);line-height:.9;margin-bottom:16px}
+.hero p.sub{font-size:17px;max-width:40ch;opacity:.9;margin:0 0 24px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:#fff;color:#111;border:0;border-radius:6px;font-weight:700;cursor:pointer;text-decoration:none}
+.cta.ghost{background:#0000004d;color:#fff;border:1.5px solid #ffffffa6}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,#0d0b10 0,#000000b3 34%,transparent 62%)}.hero .txt{right:16px;bottom:36px}}
+</style>
+<section class="hero" id="inicio">
+  <video id="heroVid" muted playsinline loop autoplay preload="metadata" poster="media/h01_hero.jpg" aria-hidden="true"></video>
+  <div class="txt">
+    <p class="tag">Tu estilo. Tu esencia. Sin límites.</p>
+    <h1 class="disp">VISTE TU<br>MOOD.</h1>
+    <p class="sub">Perfumes, carteras, gorras, ropa y zapatos 100% originales de Victoria’s Secret, Nike, Reebok, Tommy Hilfiger y Bass Pro Shops.</p>
+    <div class="ctas"><a class="cta" href="#coleccion">Ver la colección</a><a class="cta ghost" href="#moods">Elige tu mood</a></div>
+  </div>
+</section>
+
+<style>
+.brands{border-block:1px solid var(--line);padding-block:20px}
+.brands .wrap{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px 20px}
+.brands button{font:inherit;font-size:clamp(17px,2.2vw,24px);letter-spacing:.01em;color:var(--mute);background:none;border:0;min-height:44px;padding:0 8px;cursor:pointer;transition:color .2s}
+.brands button:hover{color:var(--ink)}
+</style>
+<div class="brands band" aria-label="Ver por marca"><div class="wrap disp" id="brands"><button data-b="victoria">VICTORIA’S SECRET</button><button data-b="nike">NIKE</button><button data-b="reebok">REEBOK</button><button data-b="tommy">TOMMY HILFIGER</button><button data-b="bass pro">BASS PRO SHOPS</button><button data-b="jordan">JORDAN</button></div></div>
+
+<style>
+.moods h2,.cat h2,.about h2{font-size:clamp(38px,5vw,56px)}
+.lead{color:var(--mute);margin:8px 0 26px;max-width:56ch}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mood{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:16/9.4;cursor:pointer;background:#000 center/cover;text-align:left;color:#fff}
+.mood video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mood:hover video{transform:scale(1.04)}
+.mood::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000000c2,transparent 55%);box-shadow:inset 0 0 0 1px #ffffff1a;border-radius:16px}
+.mood .lb{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.mood b{font:400 clamp(34px,4.4vw,56px)/1 Anton,Impact,sans-serif}
+.mood span{font-size:14px;opacity:.9;text-align:right}
+.mood i{display:block;width:44px;height:4px;border-radius:2px;margin-bottom:10px;background:var(--c)}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}.mood{aspect-ratio:4/3}}
+</style>
+<section class="moods band" id="moods">
+  <div class="wrap">
+    <h2 class="disp">ELIGE TU MOOD</h2>
+    <p class="lead">Cuatro vitrinas, cuatro colores. Toca una y te llevamos directo a esa parte de la tienda.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+.count{color:var(--mute);margin:0}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:22px 0 20px}
+.ctrl input,.ctrl select{height:48px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:0 14px;font-size:16px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;border:0;background:none;padding:0 14px;min-height:45px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--m);color:#111;border-color:var(--m)}
+.chips span{opacity:.6;font-size:13px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#4a4252}
+.ph{display:block;width:100%;border:0;padding:0;background:#111 center/cover;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.ph video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .ph video{transform:scale(1.06)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font:500 15px/1.35 "DM Sans",sans-serif}
+.info h3 button{all:unset;cursor:pointer}
+.info h3 button:focus-visible{outline:3px solid var(--m)}
+.meta{font-size:13px;color:var(--mute)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.add{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--ink);color:#111;font-weight:700;cursor:pointer}
+.add:hover{background:var(--m)}
+.add{white-space:nowrap}
+.add.done{background:var(--m)}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+@media(max-width:600px){.ctrl{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.info h3{font-size:14px}.add{padding:0 10px;font-size:14px}.price{font-size:16px}}
+</style>
+<section class="cat band" id="coleccion">
+  <div class="wrap">
+    <div class="head"><h2 class="disp">COLECCIÓN</h2><p class="count" id="count">67 productos</p></div>
+    <div class="ctrl">
+      <input id="q" type="search" placeholder="Buscar perfume, gorra, Nike…" aria-label="Buscar productos">
+      <div class="seg" id="gen" role="group" aria-label="Género"><button data-g="all" aria-pressed="true">Todos</button><button data-g="d" aria-pressed="false">Damas</button><button data-g="c" aria-pressed="false">Caballeros</button></div>
+      <select id="sort" aria-label="Ordenar"><option value="">Destacados</option><option value="asc">Precio: menor</option><option value="desc">Precio: mayor</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nada por aquí con esos filtros. Prueba otra categoría o borra la búsqueda.</p>
+  </div>
+</section>
+
+<style>
+.about{position:relative;overflow:hidden}
+.about .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.about video{width:100%;border-radius:16px;aspect-ratio:9/12;object-fit:cover;background:#000}
+.vals{display:grid;gap:22px;margin-top:26px}
+.vals div{border-top:2px solid var(--line);padding-top:14px}
+.vals h3{font:700 19px/1.3 "DM Sans",sans-serif;margin-bottom:6px}
+.vals p{margin:0;color:var(--mute);max-width:46ch}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about video{aspect-ratio:4/5;max-height:70vh}}
+</style>
+<section class="about band" id="nosotros">
+  <div class="wrap">
+    <div>
+      <h2 class="disp">UN POQUITO DE TI, EN CADA ELECCIÓN.</h2>
+      <div class="vals">
+        <div><h3>Productos originales</h3><p>Marcas reconocidas importadas de EE. UU.: Victoria’s Secret, Nike, Reebok, Tommy Hilfiger y Bass Pro Shops. 100% auténticos.</p></div>
+        <div><h3>Estilo que dura</h3><p>Perfumes, ropa, calzado y accesorios para damas y caballeros, elegidos para usarse mucho tiempo.</p></div>
+        <div><h3>Atención personalizada</h3><p>Te asesoramos por WhatsApp para elegir talla, aroma o regalo, y coordinamos tu pedido contigo.</p></div>
+      </div>
+    </div>
+    <video id="aboutVid" muted playsinline loop preload="none" poster="media/v01_hero_vertical.jpg" data-src="media/v01_hero_vertical.mp4" aria-hidden="true"></video>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.foot h2{font-size:clamp(34px,4vw,48px);margin-bottom:10px}
+.foot p{color:var(--mute)}
+.links{display:grid}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a span:last-child{color:var(--mute);text-align:right;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute);margin-top:28px}
+.replay{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px;padding:0 4px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="foot band" id="contacto">
+  <div class="wrap">
+    <div><h2 class="disp">HABLEMOS</h2><p>¿Dudas con una talla o buscas un regalo? Escríbenos y te respondemos personalmente.</p></div>
+    <div class="links">
+      <a href="https://wa.me/584145549815"><span>WhatsApp</span><span>+58 414-554-9815</span></a>
+      <a href="mailto:contacto@bylilistore.com"><span>Correo</span><span>contacto@bylilistore.com</span></a>
+      <a href="https://www.instagram.com/bylilistore.ve/"><span>Instagram</span><span>@bylilistore.ve</span></a>
+      <a href="https://www.facebook.com/profile.php?id=61596589773295"><span>Facebook</span><span>Lili Store</span></a>
+    </div>
+  </div>
+  <p class="small wrap">© Lili Store · bylilistore.com · <button class="replay" id="replay">Ver la intro otra vez</button></p>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.bag{position:fixed;top:0;right:0;bottom:0;width:min(430px,88%);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.bag.on{transform:none}
+.bag header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.bag header h2{font-size:30px}
+.x{width:44px;height:44px;border:0;background:none;font-size:30px;cursor:pointer;line-height:1}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.ln{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.ln p{margin:0;font-size:14px;line-height:1.35}
+.qty{display:flex;align-items:center;gap:2px;margin-top:6px}
+.qty button{width:34px;height:34px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;font-weight:700}
+.qty span{min-width:26px;text-align:center}
+.qty .rm{width:auto;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;margin-left:8px;min-height:34px}
+.tot{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
+.tot .r{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.wa{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:8px;background:#1f9e55;color:#fff;font-weight:700;text-decoration:none}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--mute);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#111;padding:12px 18px;border-radius:999px;font-weight:500;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(920px,calc(100% - 24px));max-height:calc(100svh - 24px)}
+dialog::backdrop{background:#000b}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd .big{background:#111;aspect-ratio:1}
+.pd .big video{width:100%;height:100%;object-fit:cover;display:block}
+.pd .tx{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.pd h3{font:700 22px/1.25 "DM Sans",sans-serif}
+.pd p{margin:0;color:#d4cdd9}
+.pd .price{font-size:26px}
+.pd .x{position:absolute;top:8px;right:8px;background:#0d0b10cc;border-radius:50%;color:#fff}
+@media(max-width:700px){.pd{grid-template-columns:1fr}.pd .big{aspect-ratio:1;max-height:48svh;margin:0 auto;width:min(100%,48svh)}.pd .tx{padding:18px}}
+</style>
+<style>
+/* empaque y vuelo a la bolsa */
+.fx{position:fixed;z-index:70;pointer-events:none}
+.fx-box{position:absolute;inset:0;transform-origin:50% 62%;will-change:transform}
+.fx-box>*{position:absolute}
+.fx-back{left:18%;width:64%;top:36%;height:14%;border-radius:4px 4px 0 0;background:linear-gradient(#050307,#17121b);box-shadow:inset 0 8px 12px #000;opacity:0}
+.fx-prod{inset:0;will-change:transform}
+.fx-prod>*{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent 100%);mask-image:radial-gradient(closest-side,#000 60%,transparent 100%)}
+.fx-shadow{left:12%;width:76%;top:84%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent);opacity:0}
+.fx-front{left:18%;width:64%;top:46%;height:44%;border-radius:3px 3px 8px 8px;background:linear-gradient(90deg,#0000006b,transparent 16%,#ffffff0a 50%,transparent 84%,#0000006b),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(180deg,#2b2430 0,#17121a 55%,#0d0a10);box-shadow:0 26px 40px -14px #000e,inset 0 1px 0 #ffffff2b,inset 0 -12px 20px #0008;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%;opacity:0}
+.fx-front span{font:400 calc(var(--S)*.075)/1 Anton,Impact,sans-serif;letter-spacing:.14em;background:linear-gradient(180deg,#f7e5b8,#c4974a 55%,#f0d699);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-band{left:18%;width:64%;top:52%;height:7%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(180deg,color-mix(in srgb,var(--rb) 55%,#000),var(--rb) 30%,color-mix(in srgb,var(--rb) 55%,#fff) 48%,var(--rb) 66%,color-mix(in srgb,var(--rb) 60%,#000));box-shadow:0 2px 4px #0007}
+.fx-lid{left:16.5%;width:67%;top:35%;height:13%;border-radius:5px;background:linear-gradient(90deg,#00000059,transparent 14%,#ffffff12 50%,transparent 86%,#00000059),linear-gradient(180deg,#3a313f,#1b161f 70%,#100c13);box-shadow:0 8px 12px -5px #000c,inset 0 1px 0 #ffffff40,inset 0 -2px 0 #d6ad6a8c;opacity:0}
+.fx-bow{left:37%;width:26%;top:47.5%;height:16%;opacity:0;transform:scale(0)}
+.fx-bow i{position:absolute;top:4%;width:54%;height:86%;border-radius:55% 45% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 32% 32%,color-mix(in srgb,var(--rb) 45%,#fff),var(--rb) 50%,color-mix(in srgb,var(--rb) 60%,#000));box-shadow:0 3px 6px #0008}
+.fx-bow i:first-child{left:-4%;transform:rotate(-16deg)}
+.fx-bow i:nth-child(2){right:-4%;transform:scaleX(-1) rotate(-16deg)}
+.fx-bow b{position:absolute;left:39%;width:22%;top:26%;height:52%;border-radius:35%;background:linear-gradient(180deg,color-mix(in srgb,var(--rb) 50%,#fff),var(--rb) 45%,color-mix(in srgb,var(--rb) 55%,#000));box-shadow:0 2px 4px #0009}
+.fx-shine{left:16.5%;width:67%;top:35%;height:55%;overflow:hidden;border-radius:6px;mix-blend-mode:screen}
+.fx-shine s{position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent)}
+.spark{position:fixed;z-index:71;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#f3d9a0;box-shadow:0 0 8px #f3d9a0;pointer-events:none}
+</style>
+<style>
+.intro{position:fixed;inset:0;z-index:90;background:#000;display:grid;place-items:center;transition:opacity .7s ease}
+.intro.out{opacity:0;pointer-events:none}
+.intro[hidden]{display:none}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro .ib{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s ease;pointer-events:none}
+.intro .ib.on{opacity:1;transform:none}
+.intro .ib b{display:block;font:400 clamp(64px,12vw,140px)/.9 Anton,Impact,sans-serif;letter-spacing:.02em;text-shadow:0 8px 40px #000a}
+.intro .ib span{font-size:clamp(15px,1.8vw,19px);opacity:.9}
+.skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff8c;background:#0000006b;color:#fff;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+</style>
+<div class="intro" id="intro" hidden><video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video><div class="ib" id="introBrand"><b>LILI</b><span>Tu estilo. Tu esencia. Sin límites.</span></div><button class="skip" id="skip">Saltar intro</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" aria-label="Tu bolsa" aria-hidden="true">
+  <header><h2 class="disp">TU BOLSA</h2><button class="x" id="closeBag" aria-label="Cerrar">×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="tot">
+    <div class="r"><span>Total</span><span id="total">$0</span></div>
+    <a class="wa" id="wa" href="https://wa.me/584145549815" aria-disabled="true">Pedir por WhatsApp</a>
+    <p class="note">Te confirmamos disponibilidad, pago y envío por WhatsApp.</p>
+  </div>
+</aside>
+<dialog id="pd" aria-label="Detalle del producto"><div class="pd"><div class="big"><video id="pdVid" muted playsinline loop autoplay aria-hidden="true"></video></div><div class="tx"><span class="meta" id="pdMeta"></span><h3 id="pdName"></h3><span class="price" id="pdPrice"></span><p id="pdDesc"></p><button class="cta" id="pdAdd">Agregar a la bolsa</button></div></div><button class="x" id="pdClose" aria-label="Cerrar">×</button></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const VS='Victoria’s Secret';
+const CAP='Gorra trucker Bass Pro Shops Mesh Trucker Cap, de 100% poliéster con respaldo de malla transpirable y logo estampado al frente. Fresca y cómoda para pescar, pasear en bote o el día a día. Importada.';
+const TEE='Camiseta técnica Bass Pro Shops Johnny Morris Infinity para hombre, ligera y suave, para usar dentro o fuera del agua. 100% poliéster que absorbe la humedad, con gráficos de la marca y acabados en cuello y puños. Talla M/L.';
+const MINI='Caja de regalo de edición limitada con dos minis de 75 ml: bruma para cabello y cuerpo Spritz Me! y loción corporal Daily Drench. Fórmula vegana, sin colorantes artificiales.';
+/* [nombre, precio, tipo, género, imagen, descripción] */
+const P=[
+['Perfume '+VS+' Basic Instinct 50 ml',60,'perfume','d','Basic-Instinct-by-Victorias-Secret.webp','Fragancia floral frutal sensual en Eau de Parfum, magnética y femenina. La dulzura jugosa de la ciruela y el albaricoque abre paso a un corazón intenso de gardenia.'],
+[VS+' Perfume Daring 50 ml',60,'perfume','d','VICTORIAS-SECRET-DARING-EAU-DE-PARFUM-SPRAY-34-OZ-NUEVO-.webp','Fragancia ámbar amaderada en Eau de Parfum: bergamota brillante en la salida, musgo de roble y maderas vibrantes en el corazón y un fondo de ámbar intenso. 50 ml / 1.7 oz.'],
+[VS+' Perfume Bombshell St. Tropez 50 ml',60,'perfume','d','Victorias-Secret-Bombshell-St.-Tropez-Eau-De-Perfume-50-Ml.webp','Fragancia floral frutal en Eau de Parfum, vibrante y luminosa: piña rosada en la salida, peonía costera en el corazón y almizcle radiante de fondo. 50 ml.'],
+['Perfume '+VS+' Crush Eau de Parfum 50 ml',60,'perfume','d','Crush-Eau-de-Parfum.avif','Floral fresca, eléctrica y juvenil. La pimienta rosa abre con un toque especiado y da paso a un corazón luminoso de peonía y flor de ashoka, con una estela vibrante y seductora.'],
+['Perfume XO '+VS+' 50 ml',60,'perfume','d','PERFUME-XO-VICTORIa-secret.jpg','Floral fresca en Eau de Parfum, luminosa y moderna. Abre con manzana crujiente y destellos cítricos, sigue con rosa y orquídea y reposa en hiedra inglesa y maderas suaves.'],
+['Perfume '+VS+' Bombshell Wild Flower 50 ml',60,'perfume','d','Perfume-De-Victorias-Secret-Bombshell-Wild-Flower-50ml.webp','Floral fresca en Eau de Parfum, luminosa y libre. Une la frescura acuática del loto estrella con un ramo de flores silvestres del desierto y magnolia silvestre.'],
+['Perfume '+VS+' Eau So Sexy Original 50 ml',60,'perfume','d','Perfume-Victorias-Secret-Eauso-Sexy-Orig-Usa-50ml.webp','Floral frutal gourmand, coqueta y dulce. Bergamota y manzana del paraíso con una textura cremosa de nata montada que deja una estela suave y golosa.'],
+[VS+' Perfume Very Sexy Now 50 ml',60,'perfume','d','Victorias-Secret-Very-Sexy-Now-for-Women-Eau-de-Parfum-Spray-3.4-onzas.jpg','Floral frutal gourmand en Eau de Parfum: néctar de coco y notas afrutadas, corazón de flor de loto rosa y fondo de arena cálida, vainilla y almizcle blanco. 50 ml / 1.7 oz.'],
+[VS+' Perfume Tease Dreamer 50 ml',60,'perfume','d','Victorias-Secret-Tease-Dreamer-Eau-de-Parfum-en-espray-para-mujer-1.7-onzas.jpg','Gourmand fresca en Eau de Parfum: coco bronceado y brisa fresca en la salida, sal marina y acordes solares en el corazón y un fondo cálido y dulce. 50 ml / 1.7 oz.'],
+['Crema corporal Coconut Passion con brillos 236 ml – '+VS,22,'crema','d','Crema-Corporal-Coconut-Passion-Con-Brillos-236ml.webp','Crema corporal perfumada de coco gourmand con destellos luminosos. Hidrata la piel y deja un velo radiante, como bañado por el sol, con la suavidad mantecosa de la leche de coco.'],
+['Crema corporal Midnight Bloom 236 ml – '+VS,22,'crema','d','Crema-Corporal-Midnight-Bloom-236-ml.webp','Crema corporal de aroma floral cálido y envolvente: fresia rosa y bayas en la salida, flor de luna y praliné batido en el corazón. Hidrata con suavidad.'],
+['Crema corporal Velvet Petals 236 ml – '+VS,22,'crema','d','Crema-Corporal-Velvet-Petals-236-ml.webp','Crema corporal afrutada, alegre y luminosa. Une la jugosidad del jugo de ciruela con la frescura limpia de la fresia y deja una estela seductora.'],
+[VS+' Body Lotion Damas 10 oz / 355 ml',25,'crema','d','BODY-LOTION-DARING-VICTORIA-SECRET-MUJER-10-OZ-355-ML-ML.webp','Loción corporal hidratante y perfumada, de textura ligera y cremosa que se absorbe rápido. Presentación de 355 ml / 10 oz.'],
+['Splash '+VS+' Velvet Petals con brillos 250 ml',22,'splash','d','Mist-Corporal-Velvet-Petals-Con-Brillos-250-ml.webp','Bruma floral afrutada, juguetona y romántica: flor de cerezo con melocotón fresco y un brillo sutil. Estela dulce, ligera y luminosa. 250 ml.'],
+['Splash '+VS+' Coconut Passion 250 ml',22,'splash','d','Splash-Coconut-Passion-FondoBlanco.jpg','Bruma corporal de coco dulce y cálido: mora y leche de coco al inicio, lirio salvaje y frangipani en el corazón y un fondo cremoso de vainilla. 250 ml.'],
+['Splash '+VS+' Midnight Bloom 250 ml',22,'splash','d','Splash-Midnight-Bloom-fondoBlanco.jpg','Bruma floral cálida y luminosa: fresia rosa y bayas al inicio, flor de luna y praliné en el corazón y maderas pulidas con vainilla cremosa al fondo. 250 ml.'],
+['Set de regalo 2 piezas Coconut',40,'set','d','Set-De-Regalo-2-Piezas-Coconut.webp',MINI+' Aroma dulce de coco.'],
+['Set de regalo 2 piezas Vanilla — loción y bruma corporal',40,'set','d','Set-de-regalo-de-2-piezas-con-locion-y-bruma-corporal-Vanilla2.avif',MINI+' Aroma dulce de vainilla.'],
+['Set de viaje 3 piezas Clementine Hibiscus — '+VS+' Feel Energized',45,'set','d','Victorias-Secret-3-Piece-Clementine-Hibiscus-Feel-Energized-Trave.avif','Trío de viaje de la línea Feel Energized, floral frutal cítrico de clementina e hibisco: bruma para cabello y cuerpo, gel limpiador en crema y crema corporal en polvo. 264 ml en total.'],
+[VS+' Set de regalo The Best of Shimmer',45,'set','d','Victorias-Secret-the-best-of-shimmer1.webp','Cuatro minibrumas de 75 ml con brillo sutil: Pure Seduction, Velvet Petals, Love Spell y Bare Vanilla, con notas frutales, florales y gourmand.'],
+[VS+' Be Mine Mini Fragancia Trío — set de regalo',45,'set','d','Victorias-Secret-Be-Mine-Mini-Fragancia-Niebla-Trio-Set-de-Regalo1.webp','Trío de minibrumas corporales de 75 ml en edición limitada, con aromas frutales, florales y gourmand dulces. Para el día a día, viajes o combinar entre sí.'],
+[VS+' Set de regalo 2 piezas Sándalo, Orquídea y Vainilla',40,'set','d','Victorias-Secret-Juego-de-regalo-de-2-piezas-para-el-cuidado-del-cuerpo-sandalo-de-orquidea-vainilla.jpg','Set de cuidado corporal en aroma Vanilla Orchid Sandalwood, ámbar gourmand cálido y reconfortante. Incluye splash para cabello y cuerpo y loción corporal hidratante.'],
+[VS+' Set de regalo fragancia brillante 4 piezas rosa',40,'set','d','Victorias-Secret-Set-de-regalo-de-fragancia-brillante-de-4-piezas-de-color-rosa.jpg','Cuatro mini splashes corporales de 75 ml: Fresca y limpia, Cálida y acogedora, Fresca y brillante y Coco & Glow. Brumas ligeras y refrescantes.'],
+[VS+' Set de regalo The Best of Mist Original',45,'set','d','Victoria-S-Secret-Set-De-Regalo-The-Best-Of-Mist-Original.webp','Cuatro splashes originales en caja de regalo: Love Spell, Pure Seduction, Velvet Petals y Bare Vanilla, de 75 ml / 2.5 oz cada uno.'],
+[VS+' Set de regalo Feel Toasty — crema corporal y loción',40,'set','d','Victorias-Secret-Feel-Toasty-2-Piece-Full-Sized-Body-Mist-Lotion-Gift-Set2.webp','Minidúo Spiced Vanilla Crème de la línea Feel Toasty: splash para cabello y cuerpo con extracto de karité y loción corporal hidratante, en tamaño de viaje.'],
+['Cartera Convertible Bag marrón',70,'bolso','d','Convertible-Bag-marron-espalda.webp','Cartera convertible color marrón, versátil y elegante, para llevarla de distintas formas. Para el día a día, salidas u oficina, con espacio para tus esenciales. Importada de EE. UU.'],
+['Cartera Crossbody Camel '+VS,60,'bolso','d','Cartera-Crossbody-Camel-Victorias-Secret-marron.webp','Cartera crossbody y de hombro convertible en tono camel, con acabado acolchado V-Quilt, herrajes V-Monogram y correa de cadena estilo joya. Estructurada, elegante y versátil.'],
+['Cartera Mini Convertible Bag '+VS+' marrón',60,'bolso','d','Mini-Convertible-Bag-Marron.jpg','Cartera mini convertible marrón, compacta y elegante, fácil de adaptar a distintos estilos. Ideal para tus esenciales de día o de noche.'],
+['Cartera Tommy Hilfiger 1200 DH',90,'bolso','d','Cartera-Tommy-Hilfiger.jpg','Cartera Tommy Hilfiger tipo bowler marrón con monograma TH, franja vertical tricolor al frente, asas en tono coñac y placa metálica del logo. Clásica y fácil de combinar.'],
+['Gorra de malla Bass Pro Shops blanca',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-Blanco-3.jpg',CAP],
+['Gorra de malla Bass Pro Shops azul',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-azul-rey.jpg',CAP],
+['Gorra de malla Bass Pro Shops celeste',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-celeste-1.jpg',CAP],
+['Gorra de malla Bass Pro Shops gris',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-gris.webp',CAP],
+['Gorra de malla Bass Pro Shops marrón',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-marron.webp',CAP],
+['Gorra de malla Bass Pro Shops roja',22,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-rojo.webp',CAP],
+['Gorra de malla Bass Pro Shops rosada',25,'gorra','d','Bass-Pro-Shop-Gorra-de-malla-para-hombre-rosada.jpg',CAP],
+['Gorra de malla Bass Pro Shops verde',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-verde.jpg',CAP],
+['Gorra de malla Bass Pro Shops verde olivo',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-olivo.jpeg',CAP],
+['Gorra de malla Bass Pro Shops aguamarina',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre1.jpg',CAP],
+['Gorra de malla Bass Pro Shops negra',25,'gorra','c','Bass-Pro-Shop-Gorra-de-malla-para-hombre-Negra.jpg',CAP],
+['Gorra Tommy Hilfiger Logo Navy',25,'gorra','c','Logo-Navy-Polyester-Baseball-Cap.avif','Gorra de béisbol Tommy Hilfiger azul marino, de poliéster, con visera curva, paneles con ojales, logo bordado y cierre ajustable atrás.'],
+['Camiseta Bass Pro Shops Johnny Morris Infinity celeste — M/L',30,'tee','c','Camiseta-Bass-Pro-Shops-Johnny-Morris-Infinity-celeste.webp',TEE],
+['Camiseta Bass Pro Shops Johnny Morris Infinity roja — M/L',30,'tee','c','Camiseta-Bass-Pro-Shops-Johnny-Morris-Infinity-Roja.webp',TEE],
+['Franela Bass Pro Shops Johnny Morris Infinity blanca — M/L',30,'tee','c','Camiseta-Bass-Pro-Shops-Johnny-Morris-Infinity-Blanca.webp',TEE],
+['Franela Bass Pro Shops Johnny Morris Infinity negra — M/L',30,'tee','c','Camiseta-Bass-Pro-Shops-Johnny-Morris-Infinity-Negra.webp',TEE],
+['Chemisse Classic Fit Circle Logo Rugby Polo azul — talla M',70,'polo','c','Chemisse-Tommy-Hilfiger-Rugby-Polo-azul-portada.webp','Rugby polo Classic Fit en azul, de jersey de algodón firme y con cuerpo. Manga corta, tapeta de botones oculta y logo circular bordado en el pecho.'],
+['Chemisse Classic Fit Circle Logo Rugby Polo — talla M / XL',70,'polo','c','Chemisse-Tommy-Hilfiger-Rugby-Polo.webp','Rugby polo Classic Fit de jersey de algodón firme y con cuerpo. Manga corta, tapeta de botones oculta y logo circular bordado en el pecho. Tallas M y XL.'],
+['Chemisse Tommy Hilfiger blanco y amarillo — talla XL',70,'polo','c','shemiseamarillo-tommy-hilfiger.jpg','Chemisse Tommy Hilfiger para hombre con franjas horizontales anchas en blanco y amarillo. Fresca, cómoda y de aire casual. Talla XL.'],
+['Nike Air Zoom Fire — talla 9.5 unisex',90,'zapato','u','Nike-Air-Zoom-Fire3.webp','Zapatilla Nike Air Zoom Fire de perfil deportivo y amortiguación Air Zoom, para el día a día o entrenamiento ligero. Unisex, talla 9.5.'],
+['Nike Court Vision Low FZ0630-010 negro/blanco — caballero 9.5',90,'zapato','c','NIKE-FZ0630-010-Court-Vision-Low-Hombre-Black-White311.webp','Nike Court Vision Low para caballero en negro y blanco, de estilo básquet clásico de los 80 y perfil bajo. Talla 9.5.'],
+['Reebok Classic Nylon — caballero talla 9',90,'zapato','c','rebook-verde.jpg','El clásico Reebok de nylon y gamuza, ligero y de estilo retro running. Caballero, talla 9.'],
+['Zapatillas Air Tailwind gris — caballero talla 8',80,'zapato','c','Zapatillas-Air-Tailwind-487754-010-Gris4.webp','Zapatillas Nike Air Tailwind en gris para caballero, de estilo running retro con amortiguación Air. Talla 8.'],
+['Jordan Sixty Plus Low — talla 9',120,'zapato','c','Jordan-Sixty-Plus-Low-1.webp','Jordan Sixty Plus en versión baja, con líneas inspiradas en los Air Jordan clásicos, para uso diario. Talla 9.'],
+['Nike Air Monarch IV — talla 8',90,'zapato','c','Nike-Air-Monarch-IV-1-scaled.webp','Nike Air Monarch IV, el clásico de entrenamiento con capellada de cuero, amortiguación Air en el talón y suela de goma resistente. Talla 8.'],
+['Reebok Zig Vizome — caballero 4½',90,'zapato','c','rebook-ZIG-VIZOME.webp','Reebok para caballero con la suela ondulada Zig característica de la marca, para un look deportivo moderno. Talla 4½.'],
+['Nike Aura Edge deportiva — dama talla 7.5',120,'zapato','d','Zapatillas-Nike-Aura-Edge-Mujer-Deportiva1portada-scaled.webp','Zapatilla deportiva Nike para dama, ligera y cómoda para entrenar o el día a día. Talla 7.5.'],
+['Energen Lux — dama talla 9',60,'zapato','d','Energen-Lux1.avif','Zapatillas deportivas Energen Lux para dama, ligeras y cómodas para correr o caminar. Talla 9.'],
+['Nike Air Max Excee — dama talla 5.5',90,'zapato','d','Nike-Air-Max-Excee5.webp','Nike Air Max Excee para dama, inspirada en el Air Max 90, con unidad Air visible en el talón. Talla 5.5.'],
+['Nike Air Max SC — dama talla 6.5',120,'zapato','d','Nike-Air-Max-SC-Womens-Shoes-White1.jpg','Nike Air Max SC para dama en blanco, de estilo running retro con unidad Air visible. Talla 6.5.'],
+['Nike Court Vision — dama talla 8.5',90,'zapato','d','Nike-Court-Vision2.webp','Nike Court Vision para dama, de estilo básquet clásico y perfil bajo, fácil de combinar. Talla 8.5.'],
+['Nike Court Air Zoom Lite 3 — dama talla 7.5',80,'zapato','d','Nike-Womens-Nike-Court-Air-Zoom-Lite-31.webp','Zapatilla de tenis Nike Court Air Zoom Lite 3 para dama, con amortiguación Zoom Air para la cancha o el día a día. Talla 7.5.'],
+['Nike Revolution 6 Next Nature Premium — dama talla 8',80,'zapato','d','Nike-Revolution-6-next-Nature-premiun.webp','Nike Revolution 6 Next Nature para dama, zapatilla de correr ligera y cómoda, fabricada en parte con materiales reciclados. Talla 8.'],
+['Nike Revolution 7 — dama talla 8.5',90,'zapato','d','Nike-Revolution-7-Tenis-de-correr-para-mujer2portada.jpg','Nike Revolution 7 para dama, zapatilla de correr ligera y suave para el día a día. Talla 8.5.'],
+['Nike AL8 vela/hueso — dama talla 5',80,'zapato','d','Zapatos-para-mujer-Nike-AL8-Vela-Hueso-claro-1.webp','Nike AL8 para dama en tonos vela y hueso claro, de perfil bajo y estilo minimalista. Talla 5.'],
+['Reebok Court Advance — dama talla 6',60,'zapato','d','Reebok-Court-Advance12.jpg','Reebok Court Advance para dama, de estilo tenis clásico y perfil bajo, fácil de combinar. Talla 6.'],
+['Reebok Nino negro/fucsia — dama talla 6',60,'zapato','d','Tenis-Reebok-Nino-Negro-Fiusha2.webp','Tenis Reebok para dama en negro con detalles fucsia, deportivos y cómodos. Talla 6.'],
+['Royal Prime Step N Flash negro casual — dama 5½',60,'zapato','d','Zapatos-Royal-Prime-Step-N-Flash-Negro-Casual-1.webp','Zapatos casuales Royal Prime Step N Flash para dama en negro, cómodos para todos los días. Talla 5½.']
+].map((p,i)=>({id:i,n:p[0],pr:p[1],t:p[2],g:p[3],v:'media/p/p'+String(i+1).padStart(2,'0'),d:p[5]}));
+
+const TYPES={perfume:'Perfumes',cuerpo:'Cremas y splash',set:'Sets de regalo',bolso:'Carteras',gorra:'Gorras',ropa:'Ropa',zapato:'Zapatos'};
+const grp=t=>t==='crema'||t==='splash'?'cuerpo':t==='tee'||t==='polo'?'ropa':t;
+const GEN={d:'Damas',c:'Caballeros',u:'Unisex'};
+const money=n=>'$'+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* videos: el de arriba según pantalla; los demás solo cuando se ven */
+const mob=matchMedia('(max-width: 700px)');
+const hv=$('heroVid');
+const setHero=()=>{const s=mob.matches?'media/v01_hero_vertical':'media/h01_hero';if(hv.dataset.cur===s)return;hv.dataset.cur=s;hv.poster=s+'.jpg';hv.closest('.hero').style.backgroundImage=`url(${s}.jpg)`;if(!reduce){hv.src=s+'.mp4';hv.play().catch(()=>{})}};
+setHero();mob.addEventListener('change',setHero);
+
+const M=[
+{k:'perfume',w:'LILA',c:'#b98cff',v:'m01_lila',s:'Perfumes '+VS},
+{k:'bolso',w:'CAMEL',c:'#e6a76a',v:'m02_camel',s:'Carteras'},
+{k:'gorra',w:'AZUL',c:'#4fd2e6',v:'m03_cobalto',s:'Gorras Bass Pro Shops'},
+{k:'zapato',w:'FUCSIA',c:'#ff5ab8',v:'m04_fucsia',s:'Zapatos Nike y Reebok'}];
+$('mgrid').innerHTML=M.map(m=>`<button class="mood" data-k="${m.k}" data-c="${m.c}" style="--c:${m.c};background-image:url(media/${m.v}.jpg)" aria-label="Ver ${m.s}"><video muted playsinline loop preload="none" poster="media/${m.v}.jpg" data-src="media/${m.v}.mp4" aria-hidden="true"></video><span class="lb"><span><i></i><b>${m.w}</b></span><span>${m.s} · ${P.filter(p=>p.t===m.k).length}</span></span></button>`).join('');
+const lazy=[...document.querySelectorAll('video[data-src]')];
+const vio=(!reduce&&'IntersectionObserver'in window)?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35}):null;
+const watch=list=>{if(vio)list.forEach(v=>vio.observe(v))};watch(lazy);
+
+
+/* catálogo */
+let cat='all',gen='all',q='',sort='';
+const counts=P.reduce((o,p)=>(o[grp(p.t)]=(o[grp(p.t)]||0)+1,o),{});
+$('chips').innerHTML=`<button data-c="all" aria-pressed="true">Todo<span>${P.length}</span></button>`+Object.entries(TYPES).map(([k,v])=>`<button data-c="${k}" aria-pressed="false">${v}<span>${counts[k]}</span></button>`).join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const render=()=>{let L=P.filter(p=>(cat==='all'||grp(p.t)===cat)&&(gen==='all'||p.g===gen||p.g==='u')&&(!q||norm(p.n+' '+TYPES[grp(p.t)]+' '+p.d).includes(q)));
+  if(sort)L=[...L].sort((a,b)=>sort==='asc'?a.pr-b.pr:b.pr-a.pr);
+  $('grid').innerHTML=L.map(p=>`<article class="card"><button class="ph" data-v="${p.id}" aria-label="Ver ${esc(p.n)}" style="background-image:url(${p.v}.jpg)"><video muted playsinline loop preload="none" poster="${p.v}.jpg" data-src="${p.v}.mp4" aria-hidden="true"></video></button><div class="info"><h3><button data-v="${p.id}">${esc(p.n)}</button></h3><span class="meta">${TYPES[grp(p.t)]} · ${GEN[p.g]}</span><div class="buy"><span class="price">${money(p.pr)}</span><button class="add" data-id="${p.id}" aria-label="Agregar ${esc(p.n)} a la bolsa">Agregar</button></div></div></article>`).join('');
+  watch($('grid').querySelectorAll('video'));$('empty').hidden=L.length>0;$('count').textContent=(cat==='all'?'':TYPES[cat]+' · ')+L.length+(L.length===1?' producto':' productos')};
+const setCat=c=>{cat=c;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));const m=M.find(m=>m.k===c);document.documentElement.style.setProperty('--m',m?m.c:'#b98cff');render()};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+$('gen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.g;$('gen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('q').addEventListener('input',e=>{q=norm(e.target.value.trim());render()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;render()});
+$('mgrid').addEventListener('click',e=>{const b=e.target.closest('.mood');if(!b)return;clearQ();setCat(b.dataset.k);go('coleccion')});
+render();
+
+/* navegación: barra de secciones, enlaces del inicio, marcas */
+const top=$('top'),sb=$('sb');
+const setHH=()=>document.documentElement.style.setProperty('--hh',(top.offsetHeight+8)+'px');setHH();addEventListener('resize',setHH);
+const go=id=>{const el=$(id);if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});try{history.replaceState(null,'','#'+id)}catch(e){}};
+const clearQ=()=>{if(q){q='';$('q').value=''}};
+const SECS=['inicio','moods','coleccion','nosotros','contacto'];
+let lockUntil=0;
+const mark=k=>{let on=null;sb.querySelectorAll('a').forEach(a=>{const y=a.dataset.k===k;a.setAttribute('aria-current',y);if(y)on=a});
+  if(on){const l=on.offsetLeft-(sb.clientWidth-on.offsetWidth)/2;sb.scrollTo({left:l,behavior:reduce?'auto':'smooth'})}};
+let curKey='';const spy=()=>{top.classList.toggle('solid',scrollY>40);if(Date.now()<lockUntil)return;const y=(top.offsetHeight)+60;let k='inicio';for(const id of SECS){const el=$(id);if(el&&el.getBoundingClientRect().top<=y)k=id}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-40)k='contacto';
+  const key=k==='coleccion'?cat:k;if(key!==curKey){curKey=key;mark(key)}};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy()})},{passive:true});spy();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();
+  const k=a.dataset.k;if(id==='coleccion'&&k){clearQ();setCat(k)}else if(id==='coleccion'){clearQ();setCat('all')}
+  curKey=id==='coleccion'?cat:id;mark(curKey);lockUntil=Date.now()+1200;setTimeout(spy,1300);go(id)});
+$('brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat('all');q=norm(b.dataset.b);$('q').value=b.textContent;render();curKey='all';mark('all');lockUntil=Date.now()+900;go('coleccion')});
+$('chips').addEventListener('click',()=>{curKey=cat;mark(cat)});
+
+/* bolsa */
+let bag={};try{bag=JSON.parse(localStorage.getItem('lili-bag')||'{}')||{}}catch(e){bag={}}
+const save=()=>{try{localStorage.setItem('lili-bag',JSON.stringify(bag))}catch(e){}};
+const drawBag=roll=>{const ids=Object.keys(bag).filter(k=>P[k]&&bag[k]>0);let n=0,tot=0;
+  $('lines').innerHTML=ids.length?ids.map(k=>{const p=P[k],qn=bag[k];n+=qn;tot+=qn*p.pr;return `<div class="ln"><img src="${p.v}.jpg" alt=""><div><p>${esc(p.n)}</p><div class="qty"><button data-d="-1" data-id="${k}" aria-label="Quitar uno">−</button><span>${qn}</span><button data-d="1" data-id="${k}" aria-label="Agregar uno">+</button><button class="rm" data-rm="${k}">Quitar</button></div></div><strong class="price">${money(qn*p.pr)}</strong></div>`}).join(''):'<p class="empty">Tu bolsa está vacía. Elige algo de la colección.</p>';
+  if(roll)rollCount(n);else $('bagCount').textContent=n;$('total').textContent=money(tot);
+  const msg='¡Hola Lili! Quiero hacer este pedido:\n'+ids.map(k=>`• ${bag[k]} × ${P[k].n} (${money(P[k].pr)})`).join('\n')+`\nTotal: ${money(tot)}`;
+  $('wa').href='https://wa.me/584145549815?text='+encodeURIComponent(msg);$('wa').setAttribute('aria-disabled',ids.length?'false':'true')};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)};
+const addToBag=(id,src,fromDialog)=>{const p=P[id];bag[id]=(bag[id]||0)+1;save();
+  if(reduce||!src||!document.body.animate){if(fromDialog)$('pd').close();drawBag();bagHit();toast('Agregado a tu bolsa');return}
+  pack(p,src,fromDialog,()=>{drawBag(true);bagHit();toast('Agregado a tu bolsa')})};
+
+/* animación: gira, se empaca, vuela a la bolsa */
+const RB={perfume:'#9b6bff',cuerpo:'#e889b5',set:'#d4a24c',bolso:'#c98a4f',gorra:'#2fb6cf',ropa:'#e2564b',zapato:'#ff4fa8'};
+const snapOf=(src,p)=>{const v=src.querySelector('video');if(v&&v.readyState>=2&&v.videoWidth){const c=document.createElement('canvas');c.width=c.height=Math.min(480,v.videoWidth);try{c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c}catch(e){}}const i=new Image();i.src=p.v+'.jpg';return i};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const pack=(p,src,fromDialog,done)=>{
+  const r=src.getBoundingClientRect(),S=Math.max(120,Math.min(r.width,r.height,420)),L=r.left+(r.width-S)/2,T=r.top+(r.height-S)/2;
+  const shot=snapOf(src,p),med=!fromDialog&&src;if(fromDialog)$('pd').close();
+  const hide=med&&med.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+  const fx=document.createElement('div');fx.className='fx';fx.style.cssText=`left:${L}px;top:${T}px;width:${S}px;height:${S}px;--S:${S}px;--rb:${RB[grp(p.t)]||'#d4a24c'}`;
+  fx.innerHTML='<div class="fx-box"><div class="fx-shadow"></div><div class="fx-back"></div><div class="fx-prod"></div><div class="fx-front"><span>LILI</span></div><div class="fx-band"></div><div class="fx-lid"></div><div class="fx-bow"><i></i><i></i><b></b></div><div class="fx-shine"><s></s></div></div>';
+  const q=c=>fx.querySelector(c),box=q('.fx-box'),prod=q('.fx-prod');prod.appendChild(shot);document.body.appendChild(fx);
+  const F={fill:'forwards'},P='perspective(900px) ';
+  prod.animate([{transform:P+'rotateY(0) scale(1)'},{transform:P+'translateY(-4%) rotateY(180deg) scale(.97)',offset:.5},{transform:P+'translateY(-5%) rotateY(360deg) scale(.9)'}],{duration:520,easing:'cubic-bezier(.45,0,.25,1)',...F});
+  for(const c of ['.fx-shadow','.fx-back','.fx-front'])q(c).animate([{opacity:0,transform:'translateY(38%)'},{opacity:1,transform:'none'}],{duration:340,delay:300,easing:'cubic-bezier(.2,.9,.3,1.12)',...F});
+  prod.animate([{transform:P+'translateY(-5%) rotateY(360deg) scale(.9)'},{transform:P+'translateY(9%) rotateY(360deg) scale(.5)'}],{duration:340,delay:500,easing:'cubic-bezier(.5,0,.3,1)',...F});
+  q('.fx-lid').animate([{opacity:0,transform:'translateY(-190%) rotate(-5deg)'},{opacity:1,transform:'translateY(7%) rotate(0)',offset:.78},{opacity:1,transform:'none'}],{duration:320,delay:780,easing:'cubic-bezier(.4,0,.2,1)',...F});
+  prod.animate([{opacity:1},{opacity:0}],{duration:80,delay:1020,...F});
+  box.animate([{transform:'none'},{transform:'scale(1.03,.96)',offset:.35},{transform:'none'}],{duration:240,delay:1040,easing:'ease-out'});
+  q('.fx-band').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:260,delay:1080,easing:'cubic-bezier(.6,0,.2,1)',...F});
+  q('.fx-bow').animate([{opacity:0,transform:'scale(0) rotate(-35deg)'},{opacity:1,transform:'scale(1.18) rotate(6deg)',offset:.65},{opacity:1,transform:'none'}],{duration:340,delay:1260,easing:'cubic-bezier(.3,0,.2,1)',...F});
+  q('.fx-shine s').animate([{transform:'translateX(0)'},{transform:'translateX(420%)'}],{duration:520,delay:1440,easing:'ease-in-out',...F});
+  const ic=$('bagic').getBoundingClientRect(),cx=L+S*.5,cy=T+S*.62,dx=ic.left+ic.width/2-cx,dy=ic.top+ic.height*.62-cy,end=Math.max(.06,26/(S*.66)),ky=Math.min(0,dy)-Math.max(90,S*.45),K=[];
+  for(let k=0;k<=24;k++){const t=k/24,e=ease(t),u=1-e,x=2*u*e*(dx*.55)+e*e*dx,y=2*u*e*ky+e*e*dy,s=1+(end-1)*Math.pow(t,1.25);K.push({transform:`translate(${x}px,${y}px) rotate(${-12*Math.sin(Math.PI*t)}deg) scale(${s})`,opacity:t<.9?1:1-(t-.9)*10})}
+  q('.fx-shadow').animate([{opacity:1},{opacity:0}],{duration:160,delay:1560,...F});
+  const fly=box.animate(K,{duration:760,delay:1560,easing:'linear',...F});
+  const back=med&&med.animate([{opacity:0},{opacity:1}],{duration:500,delay:1700,easing:'ease-out',fill:'forwards'});
+  fly.onfinish=()=>{fx.remove();done()};
+  if(back)back.onfinish=()=>{hide.cancel();back.cancel()};
+};
+const rollCount=n=>{const el=$('bagCount');if(el.textContent==String(n))return;el.animate([{transform:'none',opacity:1},{transform:'translateY(-90%)',opacity:0}],{duration:140,easing:'ease-in'}).onfinish=()=>{el.textContent=n;el.animate([{transform:'translateY(90%)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1.3)'})}};
+const bagHit=()=>{const bb=$('openBag'),ic=$('bagic');bb.classList.remove('hit');void bb.offsetWidth;bb.classList.add('hit');
+  if(reduce||!ic.animate)return;
+  ic.animate([{transform:'none'},{transform:'scale(1.22,.78)',offset:.22},{transform:'scale(.9,1.14) translateY(-8%)',offset:.5},{transform:'scale(1.04,.97)',offset:.75},{transform:'none'}],{duration:620,easing:'ease-out'});
+  ic.querySelector('.bh').animate([{transform:'none'},{transform:'translateY(-12%)',offset:.4},{transform:'none'}],{duration:420,easing:'ease-out'});
+  const r=ic.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<6;i++){const d=document.createElement('i');d.className='spark';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);const a=-Math.PI/2+(i-2.5)*.55,R=22+Math.random()*10;d.animate([{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(1)`,opacity:.9,offset:.6},{transform:`translate(${Math.cos(a)*R*1.3}px,${Math.sin(a)*R*1.3}px) scale(.2)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove()}
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+
+/* intro de apertura */
+const intro=$('intro'),iv=$('introVid');let introT=0;
+const endIntro=()=>{if(intro.hidden||intro.classList.contains('out'))return;clearTimeout(introT);intro.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('lili-intro','1')}catch(e){}
+  setTimeout(()=>{intro.hidden=true;intro.classList.remove('out');iv.pause();iv.removeAttribute('src');iv.load();hv.play&&hv.play().catch(()=>{})},720)};
+const playIntro=()=>{if(reduce)return;const src=matchMedia('(max-width: 700px), (orientation: portrait)').matches?'media/intro_v':'media/intro_h';
+  intro.hidden=false;$('introBrand').classList.remove('on');document.documentElement.style.overflow='hidden';iv.poster=src+'.jpg';iv.src=src+'.mp4';iv.currentTime=0;
+  const p=iv.play();if(p&&p.catch)p.catch(endIntro);introT=setTimeout(()=>{if(iv.paused||iv.currentTime<.1)endIntro()},3500)};
+iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.duration-iv.currentTime<3.2)$('introBrand').classList.add('on')});
+iv.addEventListener('ended',()=>setTimeout(endIntro,500));iv.addEventListener('error',endIntro);
+$('skip').addEventListener('click',endIntro);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)endIntro()});
+$('replay').addEventListener('click',()=>{scrollTo(0,0);playIntro()});
+let seen=false;try{seen=sessionStorage.getItem('lili-intro')==='1'}catch(e){}
+if(!seen)playIntro();
+let cur=null;
+const openPD=id=>{const p=P[id];cur=id;const pv=$('pdVid');pv.poster=p.v+'.jpg';if(!reduce){pv.src=p.v+'.mp4';pv.play().catch(()=>{})}$('pdName').textContent=p.n;$('pdMeta').textContent=TYPES[grp(p.t)]+' · '+GEN[p.g];$('pdPrice').textContent=money(p.pr);$('pdDesc').textContent=p.d;$('pd').showModal()};
+$('grid').addEventListener('click',e=>{const a=e.target.closest('.add');if(a){addToBag(+a.dataset.id,a.closest('.card').querySelector('.ph'));a.textContent='✓ Listo';a.classList.add('done');clearTimeout(a._t);a._t=setTimeout(()=>{a.textContent='Agregar';a.classList.remove('done')},1600);return}const v=e.target.closest('[data-v]');if(v)openPD(+v.dataset.v)});
+$('pdAdd').addEventListener('click',()=>addToBag(cur,document.querySelector('#pd .big'),true));
+$('pdClose').addEventListener('click',()=>$('pd').close());
+$('pd').addEventListener('close',()=>{const pv=$('pdVid');pv.pause();pv.removeAttribute('src');pv.load()});
+$('pd').addEventListener('click',e=>{if(e.target===$('pd'))$('pd').close()});
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm){delete bag[b.dataset.rm]}else{const id=b.dataset.id;bag[id]=Math.max(0,(bag[id]||0)+ +b.dataset.d);if(!bag[id])delete bag[id]}save();drawBag()});
+const openBag=on=>{$('bag').classList.toggle('on',on);$('scrim').classList.toggle('on',on);$('bag').setAttribute('aria-hidden',!on);if(on)$('closeBag').focus()};
+$('openBag').addEventListener('click',()=>openBag(true));$('closeBag').addEventListener('click',()=>openBag(false));$('scrim').addEventListener('click',()=>openBag(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
+drawBag();
+}
+</script>
+</body>
+</html>
